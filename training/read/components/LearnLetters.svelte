@@ -43,5 +43,5 @@
 
     <NavButtons onPrev={() => changeLetter('prev')} onNext={() => changeLetter('next')} />
 
-    <button on:click={goBack} class="mt-4 sm:mt-8 text-gray-600 hover:text-gray-800 font-semibold">Kembali</button>
+    <button on:click={goBack} class="mt-4 sm:mt-8 py-3 px-6 text-gray-600 hover:text-gray-800 font-semibold">Kembali</button>
 </div>

@@ -281,6 +281,13 @@ body {
 }
 
 /* Fun Background Pattern */
+/* Touch-friendly defaults for mobile */
+button, a[role="button"], [type="button"], [type="submit"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px;
+}
+
 .bg-pattern {
   background-image: 
     radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
