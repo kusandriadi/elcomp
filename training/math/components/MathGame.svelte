@@ -51,6 +51,9 @@
 
     function playTone(note) {
         if (synth) {
+            if (window.Tone.context.state !== 'running') {
+                window.Tone.start();
+            }
             const now = window.Tone.now();
             if (note === 'correct') synth.triggerAttackRelease('C5', '16n', now);
             else if (note === 'incorrect') synth.triggerAttackRelease('G#2', '16n', now);

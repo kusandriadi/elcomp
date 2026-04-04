@@ -40,21 +40,17 @@
                 </button>
             </div>
         </div>
-    {/if}
 
-    {#if screen === 'learn-letters'}
+    {:else if screen === 'learn-letters'}
         <LearnLetters on:switch={handleSwitch} />
-    {/if}
 
-    {#if screen === 'learn-reading'}
+    {:else if screen === 'learn-reading'}
         <LearnReading on:switch={handleSwitch} />
-    {/if}
 
-    {#if screen === 'typing-game'}
+    {:else if screen === 'typing-game'}
         <TypingGame on:switch={handleSwitch} />
-    {/if}
 
-    {#if screen === 'training-score'}
+    {:else if screen === 'training-score'}
         <TrainingScore score={finalScore} {totalQuestions} on:switch={handleSwitch} />
     {/if}
 </div>

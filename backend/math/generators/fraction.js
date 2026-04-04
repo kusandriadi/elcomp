@@ -1,13 +1,12 @@
 // Fraction question generator
-import { randomInt, generateFraction, roundTo } from '../../utils/index.js';
+import { randomInt, randomChoice, generateFraction, roundTo } from '../../utils/index.js';
 
 /**
  * Generate fraction question
  * @returns {Object} - {text, answer}
  */
 export function generateFractionQuestion() {
-  const operations = ['add', 'subtract', 'multiply'];
-  const operation = operations[Math.floor(Math.random() * operations.length)];
+  const operation = randomChoice(['add', 'subtract', 'multiply']);
   
   const frac1 = generateFraction(8);
   const frac2 = generateFraction(8);

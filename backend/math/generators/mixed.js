@@ -1,5 +1,5 @@
 // Mixed operation question generator
-import { randomInt } from '../../utils/index.js';
+import { randomInt, randomChoice } from '../../utils/index.js';
 import { getLevelConfig } from '../data/levels.js';
 
 /**
@@ -21,7 +21,7 @@ export function generateMixedQuestion(level) {
     templates.push('a/(b-c)', '(a+b)/c');
   }
   
-  const template = templates[Math.floor(Math.random() * templates.length)];
+  const template = randomChoice(templates);
   
   let a = randomInt(1, maxMult);
   let b = randomInt(1, maxMult);

@@ -49,7 +49,7 @@ export function checkAnswer(userAnswer, correctAnswer, operation = '') {
  * @param {number} basePoints - Base points for correct answer
  * @returns {number} - New score
  */
-export function updateScore(currentScore, isCorrect, basePoints = 10) {
+export function updateScore(currentScore, isCorrect, basePoints = 1) {
   return baseUpdateScore(currentScore, isCorrect, basePoints);
 }
 
@@ -72,7 +72,7 @@ import { generateScoreSummary, getPerformanceLevel as baseGetPerformanceLevel } 
  * @param {number} pointsPerQuestion - Points per correct answer
  * @returns {Object} - {score, maxScore, percentage}
  */
-export function calculateFinalScore(score, totalQuestions, pointsPerQuestion = 10) {
+export function calculateFinalScore(score, totalQuestions, pointsPerQuestion = 1) {
   const summary = generateScoreSummary(score, totalQuestions, pointsPerQuestion);
   return {
     score: summary.score,

@@ -1,6 +1,6 @@
 <script>
     import { onMount, createEventDispatcher } from 'svelte';
-    import { getLettersData, initializeLetterGame, playSound, getNextItem } from '../../../backend/read/index.js';
+    import { getLettersData, initializeLetterGame, playSound, getNextItem, getPreviousItem } from '../../../backend/read/index.js';
     import AudioButton from '../../components/AudioButton.svelte';
     
     const dispatch = createEventDispatcher();
@@ -18,12 +18,13 @@
         currentLetter = gameState.currentLetter;
     });
 
-    // Get next letter using backend service
-    function changeLetter() {
-        const nextItem = getNextItem(letters, shuffledLetters, currentIndex);
-        currentLetter = nextItem.item;
-        shuffledLetters = nextItem.newShuffledItems;
-        currentIndex = nextItem.newIndex;
+    function changeLetter(direction) {
+        const result = direction === 'prev'
+            ? getPreviousItem(letters, shuffledLetters, currentIndex)
+            : getNextItem(letters, shuffledLetters, currentIndex);
+        currentLetter = result.item;
+        shuffledLetters = result.newShuffledItems;
+        currentIndex = result.newIndex;
     }
 
     function goBack() {
@@ -40,8 +41,8 @@
     </div>
 
     <div class="flex justify-center gap-4">
-        <button on:click={changeLetter} class="bg-blue-500 text-white font-bold text-3xl w-24 h-16 rounded-2xl hover:bg-blue-600 transition shadow-md">←</button>
-        <button on:click={changeLetter} class="bg-blue-500 text-white font-bold text-3xl w-24 h-16 rounded-2xl hover:bg-blue-600 transition shadow-md">→</button>
+        <button on:click={() => changeLetter('prev')} class="bg-blue-500 text-white font-bold text-3xl w-24 h-16 rounded-2xl hover:bg-blue-600 transition shadow-md">←</button>
+        <button on:click={() => changeLetter('next')} class="bg-blue-500 text-white font-bold text-3xl w-24 h-16 rounded-2xl hover:bg-blue-600 transition shadow-md">→</button>
     </div>
 
     <button on:click={goBack} class="mt-8 text-gray-600 hover:text-gray-800 font-semibold">Kembali</button>

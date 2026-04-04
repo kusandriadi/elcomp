@@ -1,4 +1,6 @@
 // Game logic services
+import { shuffle } from '../../utils/index.js';
+import { checkAnswer, updateScore } from '../../utils/index.js';
 
 /**
  * Initialize game state for letter learning
@@ -6,13 +8,8 @@
  * @returns {Object} - Initial game state
  */
 export function initializeLetterGame(letters) {
-  const shuffled = [...letters];
-  // Simple shuffle
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  
+  const shuffled = shuffle(letters);
+
   return {
     shuffledLetters: shuffled,
     currentIndex: 0,
@@ -29,18 +26,12 @@ export function initializeLetterGame(letters) {
 export function initializeReadingGame(wordsByLevel, initialLevel = 'level1') {
   const shuffledWords = {};
   const wordIndices = {};
-  
+
   for (const level in wordsByLevel) {
-    const words = [...wordsByLevel[level]];
-    // Shuffle words for each level
-    for (let i = words.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [words[i], words[j]] = [words[j], words[i]];
-    }
-    shuffledWords[level] = words;
+    shuffledWords[level] = shuffle(wordsByLevel[level]);
     wordIndices[level] = 0;
   }
-  
+
   return {
     shuffledWords,
     wordIndices,
@@ -56,13 +47,8 @@ export function initializeReadingGame(wordsByLevel, initialLevel = 'level1') {
  * @returns {Object} - Initial game state
  */
 export function initializeTypingGame(words, totalQuestions = 10) {
-  const shuffled = [...words];
-  // Shuffle words
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  
+  const shuffled = shuffle(words);
+
   return {
     shuffledWords: shuffled,
     wordIndex: 0,
@@ -73,8 +59,6 @@ export function initializeTypingGame(words, totalQuestions = 10) {
     isGameOver: false
   };
 }
-
-import { checkAnswer, updateScore } from '../../utils/index.js';
 
 /**
  * Check typing answer and update score

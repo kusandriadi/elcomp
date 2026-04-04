@@ -1,6 +1,6 @@
 <script>
     import { onMount, onDestroy, createEventDispatcher } from 'svelte';
-    import { getTypingWords, initializeTypingGame, checkTypingAnswer } from '../../../backend/read/index.js';
+    import { getTypingWords, initializeTypingGame, checkTypingAnswer, shuffle } from '../../../backend/read/index.js';
     import QuestionTimer from '../../QuestionTimer.svelte';
     import NextQuestion from '../../NextQuestion.svelte';
     import { GAME_CONSTANTS } from '../../utils/constants.js';
@@ -58,6 +58,9 @@
 
     function playTone(note) {
         if (synth) {
+            if (window.Tone.context.state !== 'running') {
+                window.Tone.start();
+            }
             const now = window.Tone.now();
             if (note === 'correct') synth.triggerAttackRelease('C5', '16n', now);
             else if (note === 'incorrect') synth.triggerAttackRelease('G#2', '16n', now);
@@ -67,7 +70,7 @@
     function nextTypingWord() {
         if (wordIndex >= shuffledWords.length) {
             wordIndex = 0;
-            shuffledWords = shuffle([...words]);
+            shuffledWords = shuffle(words);
         }
         typingWord = shuffledWords[wordIndex];
         wordIndex++;

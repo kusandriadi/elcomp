@@ -23,6 +23,9 @@
 
     function playTone(note) {
         if (synth && note === 'finished') {
+            if (window.Tone.context.state !== 'running') {
+                window.Tone.start();
+            }
             const now = window.Tone.now();
             synth.triggerAttackRelease('C4', '8n', now);
             synth.triggerAttackRelease('E4', '8n', now + 0.1);

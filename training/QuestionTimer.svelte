@@ -18,6 +18,7 @@
         countdown = setInterval(() => {
             timer--;
             if (timer <= 0) {
+                clearInterval(countdown);
                 isActive = false;
                 dispatch('timeout');
             }

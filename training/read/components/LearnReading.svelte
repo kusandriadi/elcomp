@@ -1,6 +1,6 @@
 <script>
     import { onMount, createEventDispatcher } from 'svelte';
-    import { getReadingWords, initializeReadingGame, playSound, shuffle } from '../../../backend/read/index.js';
+    import { getReadingWords, initializeReadingGame, playSound, shuffle, getPreviousItem } from '../../../backend/read/index.js';
     import AudioButton from '../../components/AudioButton.svelte';
     import { READING_LEVELS } from '../../utils/constants.js';
     
@@ -20,14 +20,20 @@
         currentWord = gameState.currentWord;
     });
 
-    function nextWord() {
+    function changeWord(direction) {
         let currentIndex = wordIndices[readingLevel];
-        currentIndex++;
 
-        if (currentIndex >= shuffledWords[readingLevel].length) {
-            currentIndex = 0;
-            // Re-shuffle words for current level using backend utility
-            shuffledWords[readingLevel] = shuffle([...readingWords[readingLevel]]);
+        if (direction === 'prev') {
+            currentIndex--;
+            if (currentIndex < 0) {
+                currentIndex = shuffledWords[readingLevel].length - 1;
+            }
+        } else {
+            currentIndex++;
+            if (currentIndex >= shuffledWords[readingLevel].length) {
+                currentIndex = 0;
+                shuffledWords[readingLevel] = shuffle([...readingWords[readingLevel]]);
+            }
         }
 
         wordIndices[readingLevel] = currentIndex;
@@ -41,7 +47,7 @@
 
 <div class="card text-center">
     <h2 class="text-2xl font-bold text-gray-800 mb-4">Belajar Membaca</h2>
-    <select bind:value={readingLevel} on:change={nextWord} class="form-select mb-6 w-full max-w-xs mx-auto">
+    <select bind:value={readingLevel} on:change={() => changeWord('next')} class="form-select mb-6 w-full max-w-xs mx-auto">
         {#each READING_LEVELS as level}
             <option value={level.value}>{level.label}</option>
         {/each}
@@ -53,8 +59,8 @@
     </div>
 
     <div class="flex justify-center gap-4">
-        <button on:click={nextWord} class="bg-blue-500 text-white font-bold text-3xl w-24 h-16 rounded-2xl hover:bg-blue-600 transition shadow-md">←</button>
-        <button on:click={nextWord} class="bg-blue-500 text-white font-bold text-3xl w-24 h-16 rounded-2xl hover:bg-blue-600 transition shadow-md">→</button>
+        <button on:click={() => changeWord('prev')} class="bg-blue-500 text-white font-bold text-3xl w-24 h-16 rounded-2xl hover:bg-blue-600 transition shadow-md">←</button>
+        <button on:click={() => changeWord('next')} class="bg-blue-500 text-white font-bold text-3xl w-24 h-16 rounded-2xl hover:bg-blue-600 transition shadow-md">→</button>
     </div>
 
     <button on:click={goBack} class="mt-8 text-gray-600 hover:text-gray-800 font-semibold block w-full">Kembali</button>
