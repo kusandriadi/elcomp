@@ -1,7 +1,7 @@
 <script>
     import { onMount, createEventDispatcher } from 'svelte';
     import { createSynth, playGameTone } from './utils/audioUtils.js';
-    import { randomChoice } from '../backend/utils/index.js';
+    import { randomChoice, playSound } from '../backend/utils/index.js';
 
     export let score;
     export let totalQuestions;
@@ -14,16 +14,8 @@
     onMount(() => {
         synth = createSynth();
         playGameTone(synth, 'finished');
-        setTimeout(() => speakText(getMotivationalMessage()), 500);
+        setTimeout(() => playSound(getMotivationalMessage()), 500);
     });
-
-    function speakText(text) {
-        if (!window.speechSynthesis) return;
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text.toLowerCase());
-        utterance.lang = 'id-ID';
-        window.speechSynthesis.speak(utterance);
-    }
 
     function getMotivationalMessage() {
         return randomChoice([

@@ -2,6 +2,7 @@
     import { onMount, createEventDispatcher } from 'svelte';
     import { getReadingWords, initializeReadingGame, playSound, shuffle, getPreviousItem } from '../../../backend/read/index.js';
     import AudioButton from '../../components/AudioButton.svelte';
+    import NavButtons from '../../components/NavButtons.svelte';
     import { READING_LEVELS } from '../../utils/constants.js';
     
     const dispatch = createEventDispatcher();
@@ -58,10 +59,7 @@
         <AudioButton text={currentWord} onClick={playSound} />
     </div>
 
-    <div class="flex justify-center gap-4">
-        <button on:click={() => changeWord('prev')} class="bg-blue-500 text-white font-bold text-3xl w-24 h-16 rounded-2xl hover:bg-blue-600 transition shadow-md">←</button>
-        <button on:click={() => changeWord('next')} class="bg-blue-500 text-white font-bold text-3xl w-24 h-16 rounded-2xl hover:bg-blue-600 transition shadow-md">→</button>
-    </div>
+    <NavButtons onPrev={() => changeWord('prev')} onNext={() => changeWord('next')} />
 
     <button on:click={goBack} class="mt-8 text-gray-600 hover:text-gray-800 font-semibold block w-full">Kembali</button>
 </div>

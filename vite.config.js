@@ -5,4 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: '/elcomp/',
   plugins: [tailwindcss(), svelte()],
+  build: {
+    sourcemap: false,
+  },
 })

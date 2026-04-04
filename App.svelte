@@ -84,9 +84,6 @@
   {:else}
     <title>🎮 ElCompia - Elementary Computational Thinking Platform</title>
   {/if}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </svelte:head>
 
 {#if currentPage === 'home'}
@@ -171,27 +168,17 @@
     </div>
   </div>
 
-{:else if currentPage === 'read-letter'}
+{:else if currentPage === 'read-letter' || currentPage === 'read-word' || currentPage === 'read-typing'}
   <div class="min-h-screen bg-pattern" style="background: var(--reading-bg);">
     <HomeButton onClick={() => navigateTo('home')} />
     <div class="flex items-center justify-center min-h-screen p-3 sm:p-4">
-      <LearnLetters on:switch={(e) => { if (e.detail.screen === 'setup') navigateTo('reading'); }} />
-    </div>
-  </div>
-
-{:else if currentPage === 'read-word'}
-  <div class="min-h-screen bg-pattern" style="background: var(--reading-bg);">
-    <HomeButton onClick={() => navigateTo('home')} />
-    <div class="flex items-center justify-center min-h-screen p-3 sm:p-4">
-      <LearnReading on:switch={(e) => { if (e.detail.screen === 'setup') navigateTo('reading'); }} />
-    </div>
-  </div>
-
-{:else if currentPage === 'read-typing'}
-  <div class="min-h-screen bg-pattern" style="background: var(--reading-bg);">
-    <HomeButton onClick={() => navigateTo('home')} />
-    <div class="flex items-center justify-center min-h-screen p-3 sm:p-4">
-      <TypingGame on:switch={(e) => { if (e.detail.screen === 'setup') navigateTo('reading'); }} />
+      {#if currentPage === 'read-letter'}
+        <LearnLetters on:switch={(e) => { if (e.detail.screen === 'setup') navigateTo('reading'); }} />
+      {:else if currentPage === 'read-word'}
+        <LearnReading on:switch={(e) => { if (e.detail.screen === 'setup') navigateTo('reading'); }} />
+      {:else}
+        <TypingGame on:switch={(e) => { if (e.detail.screen === 'setup') navigateTo('reading'); }} />
+      {/if}
     </div>
   </div>
 {/if}

@@ -1,5 +1,5 @@
 // Decimal operation question generator
-import { randomDecimal, roundTo } from '../../utils/index.js';
+import { randomDecimal, roundTo, randomChoice } from '../../utils/index.js';
 
 /**
  * Generate decimal operation question
@@ -7,7 +7,7 @@ import { randomDecimal, roundTo } from '../../utils/index.js';
  */
 export function generateDecimalQuestion() {
   const scenarios = ['add', 'subtract', 'multiply'];
-  const scenario = scenarios[Math.floor(Math.random() * scenarios.length)];
+  const scenario = randomChoice(scenarios);
   
   let a, b, answer, text;
   
@@ -26,7 +26,7 @@ export function generateDecimalQuestion() {
       break;
     case 'multiply':
       a = randomDecimal(1, 2.9, 1);
-      b = [2, 3][Math.floor(Math.random() * 2)];
+      b = randomChoice([2, 3]);
       answer = roundTo(a * b, 1);
       text = `${a} × ${b}`;
       break;

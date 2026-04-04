@@ -1,7 +1,7 @@
 // Shared backend utilities index
 
 // Array utilities
-export { shuffle, getNextItem, getPreviousItem, getRandomItem, removeItem } from './arrayUtils.js';
+export { shuffle, getNextItem, getPreviousItem, removeItem } from './arrayUtils.js';
 
 // Random utilities
 export { randomInt, randomDecimal, randomBoolean, randomChoice } from './randomUtils.js';

@@ -60,16 +60,6 @@ export function getPreviousItem(items, shuffledItems, currentIndex) {
 }
 
 /**
- * Get random item from array
- * @param {Array} array - Array to pick from
- * @returns {*} - Random item from array
- */
-export function getRandomItem(array) {
-  if (!array || array.length === 0) return null;
-  return array[Math.floor(Math.random() * array.length)];
-}
-
-/**
  * Remove item from array by value
  * @param {Array} array - Array to modify
  * @param {*} item - Item to remove

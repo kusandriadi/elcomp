@@ -23,7 +23,7 @@ export function initializeMathGame(operation, level, totalQuestions = 10, useTim
   };
 }
 
-import { checkAnswer as baseCheckAnswer, updateScore as baseUpdateScore } from '../../utils/index.js';
+import { checkAnswer as baseCheckAnswer } from '../../utils/index.js';
 
 /**
  * Check if answer is correct (with tolerance for decimal operations)
@@ -43,17 +43,6 @@ export function checkAnswer(userAnswer, correctAnswer, operation = '') {
 }
 
 /**
- * Update game score based on correct answer
- * @param {number} currentScore - Current score
- * @param {boolean} isCorrect - Whether answer was correct
- * @param {number} basePoints - Base points for correct answer
- * @returns {number} - New score
- */
-export function updateScore(currentScore, isCorrect, basePoints = 1) {
-  return baseUpdateScore(currentScore, isCorrect, basePoints);
-}
-
-/**
  * Check if game is over
  * @param {number} questionNumber - Current question number
  * @param {number} totalQuestions - Total questions in game
@@ -63,29 +52,3 @@ export function isGameOver(questionNumber, totalQuestions) {
   return questionNumber > totalQuestions;
 }
 
-import { generateScoreSummary, getPerformanceLevel as baseGetPerformanceLevel } from '../../utils/index.js';
-
-/**
- * Calculate final score percentage
- * @param {number} score - Total score achieved
- * @param {number} totalQuestions - Total number of questions
- * @param {number} pointsPerQuestion - Points per correct answer
- * @returns {Object} - {score, maxScore, percentage}
- */
-export function calculateFinalScore(score, totalQuestions, pointsPerQuestion = 1) {
-  const summary = generateScoreSummary(score, totalQuestions, pointsPerQuestion);
-  return {
-    score: summary.score,
-    maxScore: summary.maxScore,
-    percentage: summary.percentage
-  };
-}
-
-/**
- * Get performance level based on score percentage
- * @param {number} percentage - Score percentage
- * @returns {Object} - {level, message, emoji}
- */
-export function getPerformanceLevel(percentage) {
-  return baseGetPerformanceLevel(percentage);
-}

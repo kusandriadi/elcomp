@@ -27,11 +27,11 @@ export { generateFractionQuestion } from './generators/fraction.js';
 // Service exports
 export { generateQuestion, generateQuestions } from './services/questionService.js';
 
-export { 
-  initializeMathGame, 
-  checkAnswer, 
-  updateScore, 
-  isGameOver, 
-  calculateFinalScore, 
-  getPerformanceLevel 
+export {
+  initializeMathGame,
+  checkAnswer,
+  isGameOver
 } from './services/gameService.js';
+
+// Re-export directly from shared utils (no pass-through wrappers)
+export { updateScore, getPerformanceLevel } from '../utils/index.js';
