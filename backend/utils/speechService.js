@@ -31,8 +31,12 @@ export function playSound(text, lang = 'id-ID') {
       return;
     }
 
-    // Cancel any ongoing speech
-    window.speechSynthesis.cancel();
+    // Only cancel if there's active or pending speech to avoid
+    // Chrome bug where cancel() before the first speak() silently
+    // swallows the utterance
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      window.speechSynthesis.cancel();
+    }
 
     const utterance = new SpeechSynthesisUtterance(text.toLowerCase());
     utterance.lang = lang;
@@ -46,6 +50,12 @@ export function playSound(text, lang = 'id-ID') {
 
     utterance.onend = () => resolve();
     utterance.onerror = (error) => {
+      // 'interrupted' and 'canceled' are expected when user clicks
+      // audio again before previous speech finishes
+      if (error.error === 'interrupted' || error.error === 'canceled') {
+        resolve();
+        return;
+      }
       console.error('Speech synthesis error:', error);
       reject(error);
     };
