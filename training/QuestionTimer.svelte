@@ -46,32 +46,8 @@
     }
 </script>
 
-<div class="timer-container mb-6">
+<div class="timer-container mb-4 sm:mb-6">
     {#each {length: duration} as _, i}
         <div class="timer-dot" class:active={i < timer} class:inactive={i >= timer}></div>
     {/each}
 </div>
-
-<style>
-    .timer-container {
-        display: flex;
-        justify-content: center;
-        gap: 4px;
-        flex-wrap: wrap;
-    }
-
-    .timer-dot {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        transition: background-color 0.3s ease;
-    }
-
-    .timer-dot.active {
-        background-color: #10b981; /* green-500 */
-    }
-
-    .timer-dot.inactive {
-        background-color: #d1d5db; /* gray-300 */
-    }
-</style>

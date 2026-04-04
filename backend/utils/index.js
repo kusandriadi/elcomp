@@ -17,12 +17,13 @@ export {
 } from './mathUtils.js';
 
 // Speech utilities
-export { 
-  playSound, 
-  isSpeechSupported, 
-  stopSpeech, 
-  pauseSpeech, 
-  resumeSpeech 
+export {
+  playSound,
+  loadVoices,
+  isSpeechSupported,
+  stopSpeech,
+  pauseSpeech,
+  resumeSpeech
 } from './speechService.js';
 
 // Game utilities

@@ -34,14 +34,14 @@
 </script>
 
 <div class="card text-center">
-    <h2 class="text-2xl font-bold text-gray-800 mb-6">Mengenal Huruf</h2>
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">Mengenal Huruf</h2>
 
-    <div class="relative bg-sky-200 w-64 h-48 mx-auto flex items-center justify-center rounded-3xl mb-6">
-        <span class="text-8xl font-bold text-sky-800">{currentLetter.toUpperCase()}{currentLetter.toLowerCase()}</span>
+    <div class="relative bg-sky-200 w-48 sm:w-56 md:w-64 h-36 sm:h-40 md:h-48 mx-auto flex items-center justify-center rounded-2xl sm:rounded-3xl mb-4 sm:mb-6">
+        <span class="text-6xl sm:text-7xl md:text-8xl font-bold text-sky-800">{currentLetter.toUpperCase()}{currentLetter.toLowerCase()}</span>
         <AudioButton text={currentLetter} onClick={playSound} />
     </div>
 
     <NavButtons onPrev={() => changeLetter('prev')} onNext={() => changeLetter('next')} />
 
-    <button on:click={goBack} class="mt-8 text-gray-600 hover:text-gray-800 font-semibold">Kembali</button>
+    <button on:click={goBack} class="mt-4 sm:mt-8 text-gray-600 hover:text-gray-800 font-semibold">Kembali</button>
 </div>

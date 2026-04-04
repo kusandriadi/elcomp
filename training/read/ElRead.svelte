@@ -26,16 +26,16 @@
 <div class="flex items-center justify-center min-h-screen p-4 font-poppins">
     {#if screen === 'setup'}
         <div class="card text-center">
-            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Ayo Belajar Membaca!</h1>
-            <p class="text-base text-gray-600 mb-8">Pilih latihan yang kamu suka di bawah ini.</p>
-            <div class="space-y-4">
-                <button on:click={readingNavigation.toLetter} class="btn-primary w-full text-lg">
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-2">Ayo Belajar Membaca!</h1>
+            <p class="text-sm sm:text-base text-gray-600 mb-6 sm:mb-8">Pilih latihan yang kamu suka di bawah ini.</p>
+            <div class="space-y-3 sm:space-y-4">
+                <button on:click={readingNavigation.toLetter} class="btn-primary w-full text-base sm:text-lg">
                     📚 Mengenal Huruf
                 </button>
-                <button on:click={readingNavigation.toWord} class="btn-primary w-full text-lg">
+                <button on:click={readingNavigation.toWord} class="btn-primary w-full text-base sm:text-lg">
                     📖 Belajar Membaca
                 </button>
-                <button on:click={readingNavigation.toTyping} class="btn-primary w-full text-lg">
+                <button on:click={readingNavigation.toTyping} class="btn-primary w-full text-base sm:text-lg">
                     ⌨️ Game Mengetik
                 </button>
             </div>

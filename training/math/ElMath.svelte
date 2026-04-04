@@ -38,10 +38,10 @@
 
     {#if screen === 'setup'}
         <div class="card text-center">
-            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Latihan Matematika</h1>
-            <p class="text-base text-gray-600 mb-8">Pilih Tingkat dan Jenis Latihan yang kamu inginkan</p>
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-2">Latihan Matematika</h1>
+            <p class="text-sm sm:text-base text-gray-600 mb-6 sm:mb-8">Pilih Tingkat dan Jenis Latihan yang kamu inginkan</p>
 
-            <div class="space-y-5 mb-8 max-w-xs mx-auto text-left">
+            <div class="space-y-4 sm:space-y-5 mb-6 sm:mb-8 max-w-xs mx-auto text-left">
                 <div>
                     <label for="level-select" class="block text-base font-bold text-gray-700 mb-2">Tingkat</label>
                     <select id="level-select" bind:value={level} class="form-select w-full">
@@ -71,7 +71,7 @@
                 </div>
             </div>
 
-            <button on:click={() => screen = 'game'} class="btn-primary w-full max-w-xs mx-auto text-lg">Mulai Berlatih!</button>
+            <button on:click={() => screen = 'game'} class="btn-primary w-full max-w-xs mx-auto text-base sm:text-lg">Mulai Berlatih!</button>
         </div>
 
     {:else if screen === 'game'}

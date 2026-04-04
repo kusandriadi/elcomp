@@ -60,6 +60,10 @@
   });
 
   import { ensureToneStarted } from './training/utils/audioUtils.js';
+  import { loadVoices } from './backend/utils/index.js';
+
+  // Pre-load speech synthesis voices so Indonesian voice is ready
+  loadVoices();
 
   // Fungsi untuk memulai audio konteks dan navigasi
   async function startAndNavigate(page) {

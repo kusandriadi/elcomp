@@ -35,9 +35,9 @@
 </script>
 
 <div class="card text-center">
-    <h2 class="text-2xl font-bold text-gray-800 mb-4">Latihan Selesai!</h2>
-    <p class="text-lg text-gray-700 mb-6">Skor akhir kamu adalah:</p>
-    <p class="text-6xl font-bold text-green-600 mb-8">{displayScore}</p>
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-3 sm:mb-4">Latihan Selesai!</h2>
+    <p class="text-base sm:text-lg text-gray-700 mb-4 sm:mb-6">Skor akhir kamu adalah:</p>
+    <p class="text-4xl sm:text-5xl md:text-6xl font-bold text-green-600 mb-6 sm:mb-8">{displayScore}</p>
     <div class="flex flex-col items-center">
         <button on:click={playAgain} class="btn-primary mb-4 w-full max-w-xs">Main Lagi</button>
         <button on:click={goBack} class="text-gray-600 hover:text-gray-800 font-semibold mt-2">Kembali</button>

@@ -1,6 +1,18 @@
 // Shared speech synthesis service for text-to-speech functionality
 
 /**
+ * Find the best Indonesian voice available
+ * @returns {SpeechSynthesisVoice|null}
+ */
+function findIndonesianVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  // Prefer exact id-ID match first, then any Indonesian voice
+  return voices.find(v => v.lang === 'id-ID')
+    || voices.find(v => v.lang.startsWith('id'))
+    || null;
+}
+
+/**
  * Play text using speech synthesis
  * @param {string} text - Text to speak
  * @param {string} lang - Language code (default: 'id-ID')
@@ -12,27 +24,48 @@ export function playSound(text, lang = 'id-ID') {
       resolve();
       return;
     }
-    
+
     if (!window.speechSynthesis) {
       console.warn('Speech synthesis not supported');
       resolve();
       return;
     }
-    
+
     // Cancel any ongoing speech
     window.speechSynthesis.cancel();
-    
+
     const utterance = new SpeechSynthesisUtterance(text.toLowerCase());
     utterance.lang = lang;
-    
+    utterance.rate = 0.9;
+
+    // Explicitly set Indonesian voice if available
+    const idVoice = findIndonesianVoice();
+    if (idVoice) {
+      utterance.voice = idVoice;
+    }
+
     utterance.onend = () => resolve();
     utterance.onerror = (error) => {
       console.error('Speech synthesis error:', error);
       reject(error);
     };
-    
+
     window.speechSynthesis.speak(utterance);
   });
+}
+
+/**
+ * Ensure voices are loaded (some browsers load them asynchronously)
+ * Call this early (e.g. on app mount) so voices are ready when needed.
+ */
+export function loadVoices() {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.getVoices(); // triggers async load
+  if (window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = () => {
+      window.speechSynthesis.getVoices();
+    };
+  }
 }
 
 /**

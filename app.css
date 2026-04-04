@@ -229,11 +229,11 @@ body {
 }
 
 .timer-container {
-  @apply flex justify-center items-center gap-2 mb-6;
+  @apply flex justify-center items-center gap-1 sm:gap-1.5 md:gap-2 mb-4 sm:mb-6 flex-wrap;
 }
 
 .timer-dot {
-  @apply w-4 h-4 rounded-full transition-all duration-500;
+  @apply w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 rounded-full transition-all duration-500;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 

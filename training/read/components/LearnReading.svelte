@@ -47,19 +47,19 @@
 </script>
 
 <div class="card text-center">
-    <h2 class="text-2xl font-bold text-gray-800 mb-4">Belajar Membaca</h2>
-    <select bind:value={readingLevel} on:change={() => changeWord('next')} class="form-select mb-6 w-full max-w-xs mx-auto">
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-3 sm:mb-4">Belajar Membaca</h2>
+    <select bind:value={readingLevel} on:change={() => changeWord('next')} class="form-select mb-4 sm:mb-6 w-full max-w-xs mx-auto">
         {#each READING_LEVELS as level}
             <option value={level.value}>{level.label}</option>
         {/each}
     </select>
 
-    <div class="relative bg-green-200 p-4 rounded-3xl mb-6 flex items-center justify-center" style="min-height: 150px;">
-        <p class="text-5xl font-bold text-green-800 break-words px-4">{currentWord}</p>
+    <div class="relative bg-green-200 p-3 sm:p-4 rounded-2xl sm:rounded-3xl mb-4 sm:mb-6 flex items-center justify-center min-h-[120px] sm:min-h-[150px]">
+        <p class="text-3xl sm:text-4xl md:text-5xl font-bold text-green-800 break-words px-3 sm:px-4">{currentWord}</p>
         <AudioButton text={currentWord} onClick={playSound} />
     </div>
 
     <NavButtons onPrev={() => changeWord('prev')} onNext={() => changeWord('next')} />
 
-    <button on:click={goBack} class="mt-8 text-gray-600 hover:text-gray-800 font-semibold block w-full">Kembali</button>
+    <button on:click={goBack} class="mt-4 sm:mt-8 text-gray-600 hover:text-gray-800 font-semibold block w-full">Kembali</button>
 </div>
