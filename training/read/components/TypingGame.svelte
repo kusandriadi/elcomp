@@ -3,7 +3,10 @@
     import { getTypingWords, initializeTypingGame, checkTypingAnswer, shuffle } from '../../../backend/read/index.js';
     import QuestionTimer from '../../QuestionTimer.svelte';
     import NextQuestion from '../../NextQuestion.svelte';
+    import GameHeader from '../../components/GameHeader.svelte';
+    import BackButton from '../../components/BackButton.svelte';
     import { GAME_CONSTANTS } from '../../utils/constants.js';
+    import { createSynth, disposeSynth, playGameTone } from '../../utils/audioUtils.js';
 
     const dispatch = createEventDispatcher();
 
@@ -26,17 +29,15 @@
     let wordIndex = 0;
 
     onMount(() => {
-        if (window.Tone) {
-            synth = new window.Tone.Synth().toDestination();
-        }
-        
+        synth = createSynth();
+
         words = getTypingWords();
         const gameState = initializeTypingGame(words, totalQuestions);
         shuffledWords = gameState.shuffledWords;
         wordIndex = gameState.wordIndex;
         typingWord = gameState.currentWord;
         typingScore = gameState.score;
-        
+
         questionTimer?.startQuestionTimer();
         inputElement?.focus();
 
@@ -50,22 +51,7 @@
         });
     });
 
-    onDestroy(() => {
-        if (synth) {
-            synth.dispose();
-        }
-    });
-
-    function playTone(note) {
-        if (synth) {
-            if (window.Tone.context.state !== 'running') {
-                window.Tone.start();
-            }
-            const now = window.Tone.now();
-            if (note === 'correct') synth.triggerAttackRelease('C5', '16n', now);
-            else if (note === 'incorrect') synth.triggerAttackRelease('G#2', '16n', now);
-        }
-    }
+    onDestroy(() => disposeSynth(synth));
 
     function nextTypingWord() {
         if (wordIndex >= shuffledWords.length) {
@@ -78,22 +64,16 @@
 
     function submitAnswer() {
         if (!userInput) return;
-        
+
         const result = checkTypingAnswer(userInput, typingWord, typingScore);
         isTypingCorrect = result.isCorrect;
         typingScore = result.newScore;
-        
-        if (result.isCorrect) {
-            playTone('correct');
-        } else {
-            playTone('incorrect');
-        }
-        
+        playGameTone(synth, result.isCorrect ? 'correct' : 'incorrect');
         nextQuestionComponent?.moveToNextQuestion();
     }
 
     function handleTimerTimeout() {
-        playTone('incorrect');
+        playGameTone(synth, 'incorrect');
         nextQuestionComponent?.moveToNextQuestion();
     }
 
@@ -121,26 +101,20 @@
         on:nextQuestion={handleNextQuestion} />
 
 <div class="card card-lg text-center animate-fade-in">
-    <!-- Header - Mobile Optimized -->
-    <div class="flex flex-col sm:flex-row justify-between items-center mb-4 sm:mb-6 bg-gradient-to-r from-pink-50 to-blue-50 p-3 sm:p-4 rounded-xl sm:rounded-2xl gap-2 sm:gap-0">
-        <div class="flex items-center gap-2">
-            <div class="text-xl sm:text-2xl flex items-center">⌨️</div>
-            <div class="text-sm sm:text-base md:text-lg font-bold text-gray-800 flex items-center" style="font-family: 'Fredoka', 'Poppins', sans-serif;">
-                Kata: <span class="text-lg sm:text-xl md:text-2xl ml-1">{questionNumber}</span> / {totalQuestions}
-            </div>
-        </div>
-        <div class="flex items-center gap-2">
-            <div class="text-xl sm:text-2xl flex items-center">🏆</div>
-            <div class="score-display text-base sm:text-lg md:text-xl flex items-center">
-                {typingScore * 10} poin
-            </div>
-        </div>
-    </div>
+    <GameHeader
+        {questionNumber}
+        {totalQuestions}
+        score={typingScore}
+        emoji="⌨️"
+        label="Kata"
+        scoreEmoji="🏆"
+        gradientFrom="from-pink-50"
+        gradientTo="to-blue-50" />
 
     <div class="mb-4 sm:mb-6">
         <QuestionTimer
                 bind:this={questionTimer}
-                duration={20}
+                duration={GAME_CONSTANTS.TIMER_DURATION}
                 on:timeout={handleTimerTimeout} />
     </div>
 
@@ -166,9 +140,5 @@
         </button>
     </form>
 
-    <!-- Back Button - Mobile Optimized -->
-    <button on:click={goBack} class="btn-secondary flex items-center justify-center gap-2 mx-auto px-4 sm:px-6 py-2 sm:py-3">
-        <div class="text-lg sm:text-xl">🔙</div>
-        <span class="text-sm sm:text-base">Kembali</span>
-    </button>
+    <BackButton onClick={goBack} />
 </div>

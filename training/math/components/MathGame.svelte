@@ -4,7 +4,10 @@
     import { generateQuestion, checkAnswer, updateScore } from '../../../backend/math/index.js';
     import QuestionTimer from '../../QuestionTimer.svelte';
     import NextQuestion from '../../NextQuestion.svelte';
+    import GameHeader from '../../components/GameHeader.svelte';
+    import BackButton from '../../components/BackButton.svelte';
     import { GAME_CONSTANTS } from '../../utils/constants.js';
+    import { createSynth, disposeSynth, playGameTone } from '../../utils/audioUtils.js';
 
     export let level;
     export let operation;
@@ -26,9 +29,7 @@
     let nextQuestionComponent;
 
     onMount(() => {
-        if (window.Tone) {
-            synth = new window.Tone.Synth().toDestination();
-        }
+        synth = createSynth();
         generateNewQuestion();
         if (useTimer) {
             questionTimer?.startQuestionTimer();
@@ -45,23 +46,10 @@
         });
     });
 
-    onDestroy(() => {
-        if (synth) synth.dispose();
-    });
-
-    function playTone(note) {
-        if (synth) {
-            if (window.Tone.context.state !== 'running') {
-                window.Tone.start();
-            }
-            const now = window.Tone.now();
-            if (note === 'correct') synth.triggerAttackRelease('C5', '16n', now);
-            else if (note === 'incorrect') synth.triggerAttackRelease('G#2', '16n', now);
-        }
-    }
+    onDestroy(() => disposeSynth(synth));
 
     function handleTimerTimeout() {
-        playTone('incorrect');
+        playGameTone(synth, 'incorrect');
         nextQuestionComponent?.moveToNextQuestion();
     }
 
@@ -74,14 +62,8 @@
 
         const isAnswerCorrect = checkAnswer(userAnswer, question.answer, operation);
         score = updateScore(score, isAnswerCorrect);
-        
-        if (isAnswerCorrect) {
-            isCorrect = true;
-            playTone('correct');
-        } else {
-            isCorrect = false;
-            playTone('incorrect');
-        }
+        isCorrect = isAnswerCorrect;
+        playGameTone(synth, isAnswerCorrect ? 'correct' : 'incorrect');
         nextQuestionComponent?.moveToNextQuestion();
     }
 
@@ -109,21 +91,7 @@
         on:nextQuestion={handleNextQuestion} />
 
 <div class="card card-lg text-center animate-fade-in">
-    <!-- Header - Mobile Optimized -->
-    <div class="flex flex-col sm:flex-row justify-between items-center mb-4 sm:mb-6 bg-gradient-to-r from-blue-50 to-purple-50 p-3 sm:p-4 rounded-xl sm:rounded-2xl gap-2 sm:gap-0">
-        <div class="flex items-center gap-2">
-            <div class="text-xl sm:text-2xl flex items-center">📝</div>
-            <div class="text-sm sm:text-base md:text-lg font-bold text-gray-800 flex items-center" style="font-family: 'Fredoka', 'Poppins', sans-serif;">
-                Soal: <span class="text-lg sm:text-xl md:text-2xl ml-1">{questionNumber}</span> / {totalQuestions}
-            </div>
-        </div>
-        <div class="flex items-center gap-2">
-            <div class="text-xl sm:text-2xl flex items-center">🌟</div>
-            <div class="score-display text-base sm:text-lg md:text-xl flex items-center">
-                {score * 10} poin
-            </div>
-        </div>
-    </div>
+    <GameHeader {questionNumber} {totalQuestions} {score} />
 
     {#if useTimer}
         <div class="mb-4 sm:mb-6">
@@ -157,9 +125,5 @@
         </button>
     </form>
 
-    <!-- Back Button - Mobile Optimized -->
-    <button on:click={goBack} class="btn-secondary flex items-center justify-center gap-2 mx-auto px-4 sm:px-6 py-2 sm:py-3">
-        <div class="text-lg sm:text-xl">🔙</div>
-        <span class="text-sm sm:text-base">Kembali</span>
-    </button>
+    <BackButton onClick={goBack} />
 </div>

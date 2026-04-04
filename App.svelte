@@ -59,11 +59,11 @@
     };
   });
 
+  import { ensureToneStarted } from './training/utils/audioUtils.js';
+
   // Fungsi untuk memulai audio konteks dan navigasi
   async function startAndNavigate(page) {
-    if (window.Tone && window.Tone.context.state !== 'running') {
-      await window.Tone.start();
-    }
+    ensureToneStarted();
     navigateTo(page);
   }
 </script>
