@@ -51,7 +51,7 @@ export function initializeTypingGame(words, totalQuestions = 10) {
 
   return {
     shuffledWords: shuffled,
-    wordIndex: 0,
+    wordIndex: 1,
     currentWord: shuffled[0],
     score: 0,
     questionNumber: 1,
