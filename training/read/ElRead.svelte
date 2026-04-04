@@ -3,7 +3,7 @@
     import LearnReading from './components/LearnReading.svelte';
     import TypingGame from './components/TypingGame.svelte';
     import TrainingScore from '../TrainingScore.svelte';
-    import { readingNavigation } from '../utils/navigation.js';
+    import { readingNavigation, navigateToPage } from '../utils/navigation.js';
     import { GAME_CONSTANTS } from '../utils/constants.js';
 
     export let initialScreen = 'setup';
@@ -12,9 +12,12 @@
     const totalQuestions = GAME_CONSTANTS.TOTAL_QUESTIONS;
 
     function handleSwitch(event) {
-        // PERUBAHAN: Logika untuk 'Main Lagi'
+        if (event.detail.screen === 'setup') {
+            navigateToPage('reading', '/elcomp/read');
+            return;
+        }
         if (event.detail.screen === 'game') {
-            screen = 'typing-game';
+            navigateToPage('read-typing', '/elcomp/read/typing');
             return;
         }
         screen = event.detail.screen;

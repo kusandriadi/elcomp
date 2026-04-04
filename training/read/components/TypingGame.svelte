@@ -7,6 +7,7 @@
     import BackButton from '../../components/BackButton.svelte';
     import { GAME_CONSTANTS } from '../../utils/constants.js';
     import { createSynth, disposeSynth, playGameTone } from '../../utils/audioUtils.js';
+    import { navigateToPage } from '../../utils/navigation.js';
 
     const dispatch = createEventDispatcher();
 
@@ -82,7 +83,7 @@
     }
 
     function goBack() {
-        dispatch('switch', { screen: 'setup' });
+        navigateToPage('reading', '/elcomp/read');
     }
 </script>
 

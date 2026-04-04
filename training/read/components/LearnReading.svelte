@@ -1,11 +1,10 @@
 <script>
-    import { onMount, createEventDispatcher } from 'svelte';
+    import { onMount } from 'svelte';
     import { getReadingWords, initializeReadingGame, playSound, shuffle, getPreviousItem } from '../../../backend/read/index.js';
     import AudioButton from '../../components/AudioButton.svelte';
     import NavButtons from '../../components/NavButtons.svelte';
     import { READING_LEVELS } from '../../utils/constants.js';
-    
-    const dispatch = createEventDispatcher();
+    import { navigateToPage } from '../../utils/navigation.js';
 
     let readingLevel = 'level1';
     let readingWords = {};
@@ -42,7 +41,7 @@
     }
 
     function goBack() {
-        dispatch('switch', { screen: 'setup' });
+        navigateToPage('reading', '/elcomp/read');
     }
 </script>
 

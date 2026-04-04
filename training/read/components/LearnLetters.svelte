@@ -1,10 +1,9 @@
 <script>
-    import { onMount, createEventDispatcher } from 'svelte';
+    import { onMount } from 'svelte';
     import { getLettersData, initializeLetterGame, playSound, getNextItem, getPreviousItem } from '../../../backend/read/index.js';
     import AudioButton from '../../components/AudioButton.svelte';
     import NavButtons from '../../components/NavButtons.svelte';
-    
-    const dispatch = createEventDispatcher();
+    import { navigateToPage } from '../../utils/navigation.js';
 
     let letters = [];
     let shuffledLetters = [];
@@ -29,7 +28,7 @@
     }
 
     function goBack() {
-        dispatch('switch', { screen: 'setup' });
+        navigateToPage('reading', '/elcomp/read');
     }
 </script>
 
