@@ -1,47 +1,99 @@
-# Elcompia
+# ElCompia
 
-Elementary Computational Thinking Platform - Educational application for children focusing on reading, mathematics, and logic.
+Platform belajar membaca, matematika, dan berpikir komputasi untuk anak. Dibangun sebagai PWA yang bisa di-install di Android dan iOS.
 
-## Project Structure
+**Live:** https://kusandriadi.github.io/elcomp/
 
-- **Frontend**: Svelte application with Vite build system
-- **Styling**: TailwindCSS with PostCSS
-- **Training modules**:
-  - Math operations (addition, subtraction, multiplication, division, decimals, fractions, percentages)
-  - Reading and typing games
-  - Letter learning
+## Fitur
 
-## Development Commands
+### Membaca & Menulis
+- **Mengenal Huruf** — tampilkan huruf A-Z dengan audio pengucapan (Text-to-Speech Indonesia)
+- **Belajar Membaca** — 3 level: suku kata, kata sederhana (355 kata), kata & frasa (300 kata)
+- **Game Mengetik** — latihan mengetik kata dengan timer dan skor
+
+### Matematika
+- 5 tingkat: TK, Kelas 1-4
+- 8 operasi: penjumlahan, pengurangan, perkalian, pembagian, desimal, pecahan, persentase, campuran
+- Timer 20 detik per soal, 10 soal per sesi
+
+### Lainnya
+- Logika (segera hadir)
+- PWA — bisa di-install dan dipakai offline
+- Responsive — mendukung smartphone (320px) hingga desktop
+- Audio feedback menggunakan Tone.js
+
+## Tech Stack
+
+| Layer | Teknologi |
+|-------|-----------|
+| Framework | Svelte 5 |
+| Build | Vite 8 |
+| Styling | TailwindCSS 4 |
+| Audio | Tone.js 14 (CDN) + Web Speech API |
+| PWA | vite-plugin-pwa + Workbox |
+| Package Manager | Bun |
+| CI/CD | GitHub Actions → GitHub Pages |
+
+## Development
 
 ```bash
-# Start development server
-npm run dev
+# Install dependencies
+bun install
+
+# Start dev server (http://localhost:5173)
+bun run dev
 
 # Build for production
-npm run build
+bun run build
 
 # Preview production build
-npm run preview
+bun run preview
 ```
 
-## Architecture
+## Struktur Project
 
-- Main entry: `App.svelte`
-- Training components organized in `/training` directory
-- Math operations in `/training/math/components/operation`
-- Reading components in `/training/read/components`
+```
+elcomp/
+├── backend/                  # Business logic (tanpa UI)
+│   ├── math/                 # Generator soal, level, operasi
+│   │   ├── data/             # Konfigurasi level dan operasi
+│   │   ├── generators/       # Generator per jenis operasi
+│   │   └── services/         # Question generation, answer checking
+│   ├── read/                 # Data huruf dan kata
+│   │   ├── data/             # words.js (655+ kata), letters.js
+│   │   └── services/         # Game initialization, shuffling
+│   └── utils/                # Array, math, random, speech, game utils
+├── training/                 # Frontend components (Svelte)
+│   ├── components/           # Reusable: AudioButton, NavButtons, BackButton, dll
+│   ├── utils/                # Constants, navigation, audio effects
+│   ├── math/                 # ElMath.svelte + MathGame.svelte
+│   └── read/                 # ElRead.svelte + LearnLetters, LearnReading, TypingGame
+├── components/               # HomeButton.svelte
+├── public/                   # PWA icons
+├── App.svelte                # Root routing (SPA, pushState)
+├── main.js                   # Entry point
+├── app.css                   # Global styles + Tailwind
+├── index.html                # HTML template
+└── vite.config.js            # Vite + Svelte + Tailwind + PWA config
+```
 
-## Key Components
+## Routing
 
-- `MathGame.svelte` - Main math game logic
-- `TypingGame.svelte` - Typing practice interface
-- `NextQuestion.svelte` - Question navigation
-- `QuestionTimer.svelte` - Timer functionality
-- `TrainingScore.svelte` - Score tracking
+| Path | Halaman |
+|------|---------|
+| `/elcomp/` | Home |
+| `/elcomp/read` | Menu Membaca & Menulis |
+| `/elcomp/read/letter` | Mengenal Huruf |
+| `/elcomp/read/word` | Belajar Membaca |
+| `/elcomp/read/typing` | Game Mengetik |
+| `/elcomp/math` | Latihan Matematika |
+| `/elcomp/logic` | Logika (coming soon) |
 
-## Dependencies
+## Deploy
 
-- Svelte 4.0.5
-- Vite 4.4.5
-- TailwindCSS 3.3.0
-- Tone.js (audio)
+Push ke branch `main` otomatis trigger GitHub Actions yang build dan deploy ke GitHub Pages.
+
+## Install sebagai App
+
+- **Android**: Buka di Chrome → menu → "Install app"
+- **iPhone**: Buka di Safari → Share → "Add to Home Screen"
