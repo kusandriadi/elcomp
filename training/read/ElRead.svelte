@@ -6,7 +6,8 @@
     import { readingNavigation } from '../utils/navigation.js';
     import { GAME_CONSTANTS } from '../utils/constants.js';
 
-    let screen = 'setup';
+    export let initialScreen = 'setup';
+    let screen = initialScreen;
     let finalScore = 0;
     const totalQuestions = GAME_CONSTANTS.TOTAL_QUESTIONS;
 

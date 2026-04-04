@@ -2,10 +2,13 @@
   import { onMount } from 'svelte';
   import ElRead from './training/read/ElRead.svelte';
   import ElMath from './training/math/ElMath.svelte';
-  import LearnLetters from './training/read/components/LearnLetters.svelte';
-  import LearnReading from './training/read/components/LearnReading.svelte';
-  import TypingGame from './training/read/components/TypingGame.svelte';
   import HomeButton from './components/HomeButton.svelte';
+
+  const screenMap = {
+    'read-letter': 'learn-letters',
+    'read-word': 'learn-reading',
+    'read-typing': 'typing-game',
+  };
 
   let currentPage = 'home';
   
@@ -175,14 +178,6 @@
 {:else if currentPage === 'read-letter' || currentPage === 'read-word' || currentPage === 'read-typing'}
   <div class="min-h-screen bg-pattern" style="background: var(--reading-bg);">
     <HomeButton onClick={() => navigateTo('home')} />
-    <div class="flex items-center justify-center min-h-screen p-3 sm:p-4">
-      {#if currentPage === 'read-letter'}
-        <LearnLetters on:switch={(e) => { if (e.detail.screen === 'setup') navigateTo('reading'); }} />
-      {:else if currentPage === 'read-word'}
-        <LearnReading on:switch={(e) => { if (e.detail.screen === 'setup') navigateTo('reading'); }} />
-      {:else}
-        <TypingGame on:switch={(e) => { if (e.detail.screen === 'setup') navigateTo('reading'); }} />
-      {/if}
-    </div>
+    <ElRead initialScreen={screenMap[currentPage]} />
   </div>
 {/if}
